@@ -43,6 +43,15 @@
     });
   }
 
+
+  // Si el correo no sale, se ofrece enviar lo mismo por WhatsApp para no perder el mensaje
+  function waBox(box, intro, text) {
+    var p = d.createElement('p'); p.className = 'wa-fallback'; p.textContent = intro + ' ';
+    var a = d.createElement('a'); a.className = 'btn btn-primary btn-sm'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.href = 'https://wa.me/573124436742?text=' + encodeURIComponent(text); a.textContent = 'Enviar por WhatsApp';
+    p.appendChild(a); box.hidden = false; box.appendChild(p);
+  }
+
   // Hosts permitidos para iframes (defensa adicional a la CSP)
   var EMBED_HOSTS = ['www.youtube-nocookie.com', 'www.instagram.com', 'www.tiktok.com', 'player.vimeo.com'];
 
@@ -174,7 +183,10 @@
             } else if (res.s === 422 && res.j.errors) {
               var msgs = []; Object.keys(res.j.errors).forEach(function (k) { msgs = msgs.concat(res.j.errors[k]); }); showErrors(msgs);
             } else if (res.s === 429) { showErrors(['Hiciste varios envíos seguidos. Espera unos minutos e inténtalo de nuevo.']);
-            } else { showErrors(['No se pudo enviar. Inténtalo de nuevo o escríbeme por WhatsApp.']); }
+            } else {
+              showErrors([]); var fd = new FormData(form);
+              waBox(errBox, 'No se pudo enviar el formulario en este momento. Puedes mandarme el mensaje por WhatsApp:', 'Hola Giselle, soy ' + (fd.get('name') || '') + (fd.get('email') ? ' (' + fd.get('email') + ')' : '') + '. ' + (fd.get('message') || ''));
+            }
           })
           .catch(function () { showErrors(['Sin conexión. Revisa tu internet e inténtalo de nuevo.']); })
           .then(function () { btn.disabled = false; if (dlg && dlg.open) { capReset(); } });
@@ -245,7 +257,10 @@
           .then(function (res) {
             if (res.s === 200 && res.j.ok) { rf.reset(); rf.hidden = true; ok.hidden = false; }
             else if (res.s === 422 && res.j.errors) { var m = []; Object.keys(res.j.errors).forEach(function (k) { m = m.concat(res.j.errors[k]); }); show(m); }
-            else { show(['No se pudo enviar. Inténtalo de nuevo o escríbeme por WhatsApp.']); }
+            else {
+              show([]); var fr = new FormData(rf), n = parseInt(fr.get('rating'), 10) || 5;
+              waBox(errs, 'No se pudo enviar la reseña en este momento. Puedes mandármela por WhatsApp:', 'Reseña para Giselle ' + '★★★★★'.slice(0, n) + '\n' + (fr.get('text') || '') + '\n— ' + (fr.get('name') || '') + (fr.get('role') ? ', ' + fr.get('role') : '') + ' (' + (fr.get('brand') || '') + ')');
+            }
           })
           .catch(function () { show(['Sin conexión. Revisa tu internet e inténtalo de nuevo.']); })
           .then(function () { btn.disabled = false; });
