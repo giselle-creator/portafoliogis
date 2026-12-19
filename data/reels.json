@@ -1,5 +1,17 @@
 [
   {
+    "categoria": "Tecnología",
+    "video": "/media/reels/videos/tecnologia-cosmos-ai.mp4",
+    "portada": "/assets/images/reel-cosmos-ai.webp",
+    "descripcion": "Tecnología: Cosmos AI"
+  },
+  {
+    "categoria": "Empresarial",
+    "video": "/media/reels/videos/empresarial-vanti-navidad.mp4",
+    "portada": "/assets/images/reel-vanti-navidad.webp",
+    "descripcion": "Empresarial: Navidad con Grupo Vanti"
+  },
+  {
     "categoria": "Vlog",
     "video": "/media/reels/videos/vlog-cabello.mp4",
     "portada": "/assets/images/reel-vlog-cabello.webp",
