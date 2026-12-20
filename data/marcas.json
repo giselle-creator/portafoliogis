@@ -50,5 +50,17 @@
   {
     "nombre": "Modua",
     "logo": "/assets/images/logo-modua.webp"
+  },
+  {
+    "nombre": "Explora",
+    "logo": "/assets/images/logo-explora.webp"
+  },
+  {
+    "nombre": "Cosmos AI",
+    "logo": "/assets/images/logo-cosmos-ai.webp"
+  },
+  {
+    "nombre": "Vanti",
+    "logo": "/assets/images/logo-vanti.webp"
   }
 ]
