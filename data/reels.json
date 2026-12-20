@@ -1,5 +1,11 @@
 [
   {
+    "categoria": "Producto",
+    "video": "/media/reels/videos/producto-explora-maletas.mp4",
+    "portada": "/assets/images/reel-explora-maletas.webp",
+    "descripcion": "Producto: maletas de viaje Explora"
+  },
+  {
     "categoria": "Tecnología",
     "video": "/media/reels/videos/tecnologia-cosmos-ai.mp4",
     "portada": "/assets/images/reel-cosmos-ai.webp",
